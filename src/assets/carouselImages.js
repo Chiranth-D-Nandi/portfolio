@@ -8,6 +8,16 @@ export const internImages = [
   { src: '/we1.png', alt: 'Crescenzia Wellness Internship' },
   { src: '/crez_1.png', alt: 'Crescenzia Automation Platform' }
 ];
+export const finKgImages = [
+  { src: '/fin_hybrid_search.png', alt: 'Financial Knowledge Graph & Hybrid Retrieval Desk' },
+  { src: '/fin_market_impact.png', alt: 'Econometric OLS CAR & EGARCH Market Impact Analytics' },
+  { src: '/fin_audit_ledger.png', alt: 'FinanceBench 150 Ablation & Temporal Leakage Audit Ledger' }
+];
+export const llmSecImages = [
+  { src: '/llmsec_verdict.png', alt: 'llm-sec Model Security Verdict & Risk Score' },
+  { src: '/llmsec_risk_chart.png', alt: 'llm-sec Severity Breakdown & Risk by Category Chart' },
+  { src: '/llmsec_findings.png', alt: 'llm-sec Supply-Chain & Config Findings Inspector' }
+];
 export const project1Images = [{ src: '/p1_1.png', alt: '' },
   { src: '/p1_2.jpeg', alt: '' },
   { src: '/p1_3.jpeg', alt: '' }];

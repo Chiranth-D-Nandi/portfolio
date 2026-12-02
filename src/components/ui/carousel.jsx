@@ -174,7 +174,9 @@ const Carousel = ({ images, showGithub = false, githubUrl = '', projectId = 'def
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
-                  background: idx === currentIndex ? 'white' : 'rgba(255,255,255,0.5)',
+                  background: idx === currentIndex ? '#070111' : 'rgba(255,255,255,0.85)',
+                  border: '1px solid rgba(7,1,17,0.35)',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.35)',
                   cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
