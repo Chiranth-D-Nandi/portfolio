@@ -14,7 +14,7 @@ const StarIcon = () => <div style={{ width: '40px', height: '40px', backgroundCo
 import LogoLoop from './components/ui/LogoLoop.jsx';
 import Carousel from './components/ui/carousel.jsx';
 
-import { internImages, halImages, project1Images, project2Images, project3Images, project4Images, fissionImages, research1Images } from './assets/carouselImages';
+import { internImages, halImages, finKgImages, llmSecImages, project1Images, project2Images, project3Images, project4Images, fissionImages, research1Images } from './assets/carouselImages';
 import { 
   SiPython, 
   SiC, 
@@ -759,7 +759,7 @@ function App() {
               }}>Projects.</span>
             </div>
 
-            {/* Project 1 - Autonomous Driving */}
+            {/* Project 1 - Financial Knowledge Graph & Hybrid Retrieval Platform */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
@@ -789,11 +789,11 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Autonomous Driving Software for Obstacle Avoidance using Reinforcement Learning</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Financial Knowledge Graph & Hybrid Retrieval Platform</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
-                    <p><strong>Technologies Used:</strong> Python, PyTorch, Stable-Baselines3, Gymnasium, ONNX Runtime, MobileNetV3, Raspberry Pi 4.</p>
-                    <p>Developed a full autonomous driving pipeline with a custom Gymnasium environment simulating physics-based ultrasonic raycasting and relative velocity tracking to distinguish static obstacles from oncoming vehicles across a 3-lane scenario.</p>
-                    <p>Trained a Transformer + LSTM + RecurrentPPO policy via behavioral cloning pretraining on 98,000 expert demonstrations followed by 2M PPO steps, then exported to INT8 quantized ONNX Runtime for Raspberry Pi 4 deployment alongside a MobileNetV3-Small traffic sign classifier.</p>
+                    <p><strong>Technologies Used:</strong> Python, FastAPI, Next.js, PostgreSQL, pgvector HNSW, tsvector, BGE Reranker, FinBERT, Ollama, Docker, Alembic.</p>
+                    <p>Built a point-in-time SEC EDGAR RAG platform over 65K+ chunks (513 10-K/10-Q filings) combining PostgreSQL pgvector HNSW dense search (BGE), tsvector full-text search, and a bi-temporal Knowledge Graph traversed via recursive SQL CTEs.</p>
+                    <p>Achieved 0.0% temporal leakage (20/20 harness) and 0.9068 Recall@10 on FinanceBench via bge-reranker-v2-m3, alongside grounded multi-provider QA with inline [filing_id:chunk_id] citations and OLS CAR + EGARCH(1,1) econometric event-study analytics.</p>
                   </div>
                 </div>
               </div>
@@ -801,15 +801,65 @@ function App() {
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
                 <Carousel 
-                  images={project3Images} 
+                  images={finKgImages} 
                   showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/autonomous-car-software"
-                  projectId="project-3"
+                  githubUrl="https://github.com/Chiranth-D-Nandi/finance-knowledge-graph-retrieval"
+                  projectId="project-finkg"
                 />
               </div>
             </div>
 
-            {/* Project 2 - UGC Short Video / Reels Generation Engine */}
+            {/* Project 2 - AI Model Supply-Chain Auditor & Red-Teaming Platform (llm-sec) */}
+            <div className="project-row" style={{
+              display: 'flex',
+              gap: '40px',
+              marginBottom: '80px',
+              alignItems: 'center',
+              position: 'relative',
+              zIndex: 2
+            }}>
+              {/* Content on Left */}
+              <div className="project-card" style={{ flex: 1 }}>
+                <div style={{
+                  background: '#ffd84d',
+                  borderRadius: 16,
+                  boxShadow: '0 2px 16px rgba(0,0,0,0.08)',
+                  padding: '32px 36px',
+                  minWidth: 340,
+                  maxWidth: 550,
+                  border: '1.5px solid #e0e0e0',
+                  zIndex: 2,
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
+                  textAlign: 'left',
+                  fontWeight: 700,
+                  fontSize: '1.5rem',
+                  color: 'black',
+                }}>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>AI Model Supply-Chain Auditor & Red-Teaming Platform (llm-sec)</div>
+                  <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
+                    <p><strong>Technologies Used:</strong> Python, HuggingFace Hub, Pydantic v2, OSV.dev API, SARIF 2.1.0, Streamlit, Ollama, Plotly, GitHub Actions.</p>
+                    <p>Built a local supply-chain and red-teaming suite auditing HuggingFace and local model repositories via CWE-502 pickle opcode walking, Python AST sink analysis, OSV.dev CVE checks, and entropy secret scanning, exporting SARIF 2.1.0 (OWASP LLM Top 10 / MITRE ATLAS) via CLI, Streamlit, and GitHub Actions.</p>
+                    <p>Evaluated 250 public HuggingFace repos (identifying 46.8% unsafe pickle artifacts and 6.4% critical findings) and executed 5-tier prompt-injection and system-prompt extraction probes against Ollama models (0.0% ensemble ASR/FPR).</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Carousel on Right */}
+              <div className="project-carousel" style={{ flex: '0 0 500px' }}>
+                <Carousel 
+                  images={llmSecImages} 
+                  showGithub={true}
+                  githubUrl="https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain"
+                  projectId="project-llmsec"
+                />
+              </div>
+            </div>
+
+            {/* Project 3 - UGC Short Video / Reels Generation Engine */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
@@ -859,7 +909,57 @@ function App() {
               </div>
             </div>
 
-            {/* Project 3 - RBAC */}
+            {/* Project 4 - Autonomous Driving */}
+            <div className="project-row" style={{
+              display: 'flex',
+              gap: '40px',
+              marginBottom: '80px',
+              alignItems: 'center',
+              position: 'relative',
+              zIndex: 2
+            }}>
+              {/* Content on Left */}
+              <div className="project-card" style={{ flex: 1 }}>
+                <div style={{
+                  background: '#ffd84d',
+                  borderRadius: 16,
+                  boxShadow: '0 2px 16px rgba(0,0,0,0.08)',
+                  padding: '32px 36px',
+                  minWidth: 340,
+                  maxWidth: 550,
+                  border: '1.5px solid #e0e0e0',
+                  zIndex: 2,
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
+                  textAlign: 'left',
+                  fontWeight: 700,
+                  fontSize: '1.5rem',
+                  color: 'black',
+                }}>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Autonomous Driving Software for Obstacle Avoidance using Reinforcement Learning</div>
+                  <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
+                    <p><strong>Technologies Used:</strong> Python, PyTorch, Stable-Baselines3, Gymnasium, ONNX Runtime, MobileNetV3, Raspberry Pi 4.</p>
+                    <p>Developed a full autonomous driving pipeline with a custom Gymnasium environment simulating physics-based ultrasonic raycasting and relative velocity tracking to distinguish static obstacles from oncoming vehicles across a 3-lane scenario.</p>
+                    <p>Trained a Transformer + LSTM + RecurrentPPO policy via behavioral cloning pretraining on 98,000 expert demonstrations followed by 2M PPO steps, then exported to INT8 quantized ONNX Runtime for Raspberry Pi 4 deployment alongside a MobileNetV3-Small traffic sign classifier.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Carousel on Right */}
+              <div className="project-carousel" style={{ flex: '0 0 500px' }}>
+                <Carousel 
+                  images={project3Images} 
+                  showGithub={true}
+                  githubUrl="https://github.com/Chiranth-D-Nandi/autonomous-car-software"
+                  projectId="project-3"
+                />
+              </div>
+            </div>
+
+            {/* Project 5 - RBAC */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
@@ -908,7 +1008,7 @@ function App() {
               </div>
             </div>
 
-            {/* Project 4 - Health Monitoring */}
+            {/* Project 6 - Health Monitoring */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
