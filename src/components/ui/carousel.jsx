@@ -1,72 +1,9 @@
-import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Heart, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
 // Carousel Component
-const Carousel = ({ images, showGithub = false, githubUrl = '', projectId = 'default' }) => {
+const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = '', proofOfWorkUrl = '' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [liked, setLiked] = useState(false);
-  const [likes, setLikes] = useState(0);
-  const [loading, setLoading] = useState(true);
-  
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
-  useEffect(() => {
-    // Fetch current like count
-    // initialize liked state from localStorage so heart persists per-user
-    try {
-      const stored = localStorage.getItem(`liked-${projectId}`);
-      if (stored === 'true') setLiked(true);
-    } catch (e) {
-      // ignore localStorage errors in strict environments
-    }
-    fetchLikes();
-  }, [projectId]);
-
-  const fetchLikes = async () => {
-    try {
-      const response = await fetch(`${API_URL}/api/likes/${projectId}`);
-      const data = await response.json();
-      setLikes(data.likes || 0);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching likes:', error);
-      setLoading(false);
-    }
-  };
-
-  const handleLike = async () => {
-    const newLikedState = !liked;
-    // optimistic UI change for immediate feedback
-    setLiked(newLikedState);
-
-    try {
-      if (newLikedState) {
-        // Add like
-        const response = await fetch(`${API_URL}/api/likes/${projectId}`, { method: 'POST' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        // prefer server value; fallback to optimistic increment
-        setLikes(typeof data.likes === 'number' ? data.likes : (likes + 1));
-        // persist per-project like in localStorage so heart stays red for this user
-        try { localStorage.setItem(`liked-${projectId}`, 'true'); } catch (e) {}
-        setLiked(true);
-        console.log(`Like successful for ${projectId}:`, data);
-      } else {
-        // Remove like
-        const response = await fetch(`${API_URL}/api/likes/${projectId}`, { method: 'DELETE' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        setLikes(typeof data.likes === 'number' ? data.likes : Math.max(0, likes - 1));
-        try { localStorage.removeItem(`liked-${projectId}`); } catch (e) {}
-        setLiked(false);
-        console.log(`Unlike successful for ${projectId}:`, data);
-      }
-    } catch (error) {
-      console.error('Error updating likes:', error);
-      // revert optimistic UI change on error
-      setLiked(!newLikedState);
-    }
-  };
 
   const next = () => setCurrentIndex((currentIndex + 1) % images.length);
   const prev = () => setCurrentIndex((currentIndex - 1 + images.length) % images.length);
@@ -186,80 +123,64 @@ const Carousel = ({ images, showGithub = false, githubUrl = '', projectId = 'def
         </>
       )}
 
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '16px',
-        position: 'absolute',
-        left: 24,
-        bottom: 24
-      }}>
-        <button
-          onClick={handleLike}
-          style={{
-            background: 'white',
-            border: 'none',
-            borderRadius: '24px',
-            width: 'auto',
-            height: '48px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-            outline: liked ? '2px solid #ff5a5f' : 'none',
-            padding: '0 18px',
-            fontWeight: 600,
-            fontSize: '1.1rem',
-            color: '#222',
-            gap: '10px'
-          }}
-        >
-          <Heart size={28} color={liked ? '#ff5a5f' : '#bbb'} fill={liked ? '#ff5a5f' : 'none'} />
-          <span style={{marginLeft: 6}}>{loading ? '-' : likes}</span>
-        </button>
-        {/* Restore View on GitHub button */}
-        {showGithub && githubUrl && (
-          <GithubButton githubUrl={githubUrl} />
-        )}
-      </div>
+      {( (showGithub && githubUrl) || liveDemoUrl || proofOfWorkUrl ) && (
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '12px',
+          position: 'absolute',
+          left: 24,
+          right: 24,
+          bottom: 24
+        }}>
+          {showGithub && githubUrl && (
+            <CarouselLinkButton url={githubUrl} label="View on GitHub" />
+          )}
+          {liveDemoUrl && (
+            <CarouselLinkButton url={liveDemoUrl} label="Live Demo" />
+          )}
+          {proofOfWorkUrl && (
+            <CarouselLinkButton url={proofOfWorkUrl} label="Proof of Work" />
+          )}
+        </div>
+      )}
     </div>
   );
 };
 
-// View on GitHub button with hover effect
-function GithubButton({ githubUrl }) {
+// Action link pill button with consistent hover effect
+function CarouselLinkButton({ url, label }) {
   const [hover, setHover] = useState(false);
   return (
     <a
-      href={githubUrl}
+      href={url}
       target="_blank"
       rel="noopener noreferrer"
       style={{
         textDecoration: 'none',
-        border: '2px solid #070111',
+        border: hover ? '2px solid #ffd84d' : '2px solid #070111',
         borderRadius: '24px',
-        background: hover ? 'transparent' : '#070111',
+        background: hover ? '#ffd84d' : '#070111',
         color: hover ? '#070111' : 'white',
         fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
         fontWeight: 600,
-        fontSize: '1.1rem',
+        fontSize: '1.05rem',
         padding: '0 18px',
-        height: '48px',
+        height: '46px',
         display: 'flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '8px',
         cursor: 'pointer',
         transition: 'all 0.2s',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+        boxShadow: '0 2px 8px rgba(0,0,0,0.16)'
       }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      aria-label="View on GitHub"
+      aria-label={label}
     >
-      <ExternalLink size={24} style={{ marginRight: 8 }} />
-      View on GitHub
+      <ExternalLink size={20} />
+      {label}
     </a>
   );
 }
