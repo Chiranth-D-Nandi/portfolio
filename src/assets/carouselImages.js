@@ -13,6 +13,16 @@ export const finKgImages = [
   { src: '/fin_market_impact.png', alt: 'Econometric OLS CAR & EGARCH Market Impact Analytics' },
   { src: '/fin_audit_ledger.png', alt: 'FinanceBench 150 Ablation & Temporal Leakage Audit Ledger' }
 ];
+export const tracePulseImages = [
+  { src: '/trace_incidents.png', alt: 'TracePulse Streaming Critical-Path Root-Cause Incidents' },
+  { src: '/trace_waterfall.png', alt: 'TracePulse Span Waterfall & Critical-Path Breakdown' },
+  { src: '/trace_topology.png', alt: 'TracePulse Live Service Dependency Graph & Telemetry' }
+];
+export const ledgerPulseImages = [
+  { src: '/ledger_benchmarks.png', alt: 'LedgerPulse 3-Strategy x 3-Workload TPS & p99 Latency Benchmark' },
+  { src: '/ledger_chaos_jfr.png', alt: 'LedgerPulse SIGKILL Chaos & JDK 25 JFR Virtual Thread Verification' },
+  { src: '/ledger_architecture.png', alt: 'LedgerPulse Clearing Engine & Transactional Outbox Architecture' }
+];
 export const llmSecImages = [
   { src: '/llmsec_verdict.png', alt: 'llm-sec Model Security Verdict & Risk Score' },
   { src: '/llmsec_risk_chart.png', alt: 'llm-sec Severity Breakdown & Risk by Category Chart' },
