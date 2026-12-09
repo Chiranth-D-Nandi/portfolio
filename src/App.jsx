@@ -14,7 +14,7 @@ const StarIcon = () => <div style={{ width: '40px', height: '40px', backgroundCo
 import LogoLoop from './components/ui/LogoLoop.jsx';
 import Carousel from './components/ui/carousel.jsx';
 
-import { internImages, halImages, finKgImages, llmSecImages, project1Images, project2Images, project3Images, project4Images, fissionImages, research1Images } from './assets/carouselImages';
+import { internImages, halImages, finKgImages, llmSecImages, tracePulseImages, ledgerPulseImages, project1Images, project2Images, project3Images, project4Images, fissionImages, research1Images } from './assets/carouselImages';
 import { 
   SiPython, 
   SiC, 
@@ -90,6 +90,7 @@ function App() {
   const [HomeHover, setHomeHover] = useState(false);
   const [SkillsHover, setSkillsHover] = useState(false);
   const [ProjHover, setProjHover] = useState(false);
+  const [ResearchHover, setResearchHover] = useState(false);
   const [WorkHover, setWorkHover] = useState(false);
   const [AboutHover, setAboutHover] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -169,6 +170,7 @@ function App() {
   const dotGridRef = useRef(null);
   const workRef = useRef(null);
   const projectsRef = useRef(null);
+  const researchRef = useRef(null);
   const customCardRef = useRef(null);
   const aboutRef = useRef(null);
 
@@ -186,6 +188,7 @@ function App() {
     { ref: orbRef, textColor: '#070111' }, // Orb section (dark)
     { ref: workRef, textColor: 'white' }, // Work Experience (white)
     { ref: projectsRef, textColor: 'white' }, // Projects (white)
+    { ref: researchRef, textColor: 'white' }, // Research & Publications (white)
     { ref: aboutRef, textColor: '#070111' },
   ];
   const navColor = useNavColor(sections);
@@ -217,6 +220,7 @@ function App() {
         <button className="mobile-nav-item" onClick={() => scrollToSection(orbRef)}>Home</button>
         <button className="mobile-nav-item" onClick={() => scrollToSection(customCardRef)}>Skills</button>
         <button className="mobile-nav-item" onClick={() => scrollToSection(projectsRef)}>Projects</button>
+        <button className="mobile-nav-item" onClick={() => scrollToSection(researchRef)}>Research Publications</button>
         <button className="mobile-nav-item" onClick={() => scrollToSection(workRef)}>Work Experience</button>
         <button className="mobile-nav-item" onClick={() => scrollToSection(aboutRef)}>About</button>
         <button className="mobile-nav-item" onClick={() => { setResumeModalOpen(true); setMobileMenuOpen(false); }}>Download Resume</button>
@@ -289,6 +293,7 @@ function App() {
           </button>
         </div>
 
+        <div className="nav-right-stack">
         <div className="nav-right">
           <button
             onMouseEnter={() => setHomeHover(true)}
@@ -395,6 +400,26 @@ function App() {
           >
             <SiGithub />
           </a>
+        </div>
+
+        <button
+          onMouseEnter={() => setResearchHover(true)}
+          onMouseLeave={() => setResearchHover(false)}
+          onClick={() => scrollToSection(researchRef)}
+          className="nav-btn"
+          style={{
+            backgroundColor: ResearchHover ? 'transparent' : '#a06ee1',
+            color: ResearchHover ? '#a06ee1' : navColor,
+            fontFamily: 'Montserrat',
+            fontSize: 16,
+            fontWeight: 600,
+            border: '2px solid #a06ee1',
+            padding: '6px 8px',
+            borderRadius: '8px',
+          }}
+        >
+          Research Publications
+        </button>
         </div>
       </div>
 
@@ -575,7 +600,7 @@ function App() {
             {/* Left: Carousel */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <div className="carousel-wrapper project-carousel" style={{ maxWidth: isMobileView ? 320 : 420, width: '100%', margin: isMobileView ? '0 auto' : '0' }}>
-                <Carousel images={halImages} projectId="internship-hal" />
+                <Carousel images={halImages} proofOfWorkUrl="https://drive.google.com/file/d/1T0jhSdGRn5wT54_smjenm089yXVLOFLD/view?usp=sharing" />
               </div>
             </div>
             {/* Right: Timeline and Description */}
@@ -659,7 +684,7 @@ function App() {
             {/* Left: Carousel */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <div className="carousel-wrapper project-carousel" style={{ maxWidth: isMobileView ? 320 : 420, width: '100%', margin: isMobileView ? '0 auto' : '0' }}>
-                <Carousel images={internImages} projectId="internship-2025" />
+                <Carousel images={internImages} proofOfWorkUrl="https://drive.google.com/file/d/1sp_y4e6ctbsQlHjyiGgLbZfk4Ffp9kO9/view?usp=sharing" />
               </div>
             </div>
             {/* Right: Timeline and Description */}
@@ -859,7 +884,7 @@ function App() {
               </div>
             </div>
 
-            {/* Project 3 - UGC Short Video / Reels Generation Engine */}
+            {/* Project 3 - opentelemetry-tail-sampler-rca (Go) */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
@@ -889,11 +914,109 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Automated UGC Short Video / Reels Generation Engine</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>opentelemetry-tail-sampler-rca (Go)</div>
+                  <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
+                    <p><strong>Technologies Used:</strong> Go, OpenTelemetry (OTLP gRPC/HTTP), ClickHouse, Prometheus, Docker, Kubernetes, Web Explorer UI.</p>
+                    <p>Built a memory-bounded Go OpenTelemetry trace engine (OTLP gRPC/HTTP, ClickHouse) with zero-alloc pooled span decoding (30.7 vs 64.6 µs/op), adaptive p99/EWMA/CUSUM tail sampling, and DAG critical-path RCA.</p>
+                    <p>Sustained 116.9K spans/s burst (p99 7.12 ms) with 94.4% storage reduction; achieved 100% top-1 RCA and fault recall (111/111) across 5 injected-fault scenarios vs 4.5% for 5% head sampling.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Carousel on Right */}
+              <div className="project-carousel" style={{ flex: '0 0 500px' }}>
+                <Carousel 
+                  images={tracePulseImages} 
+                  showGithub={true}
+                  githubUrl="https://github.com/Chiranth-D-Nandi/opentelemetry-tail-sampler-rca"
+                />
+              </div>
+            </div>
+
+            {/* Project 4 - distributed-double-entry-ledger (Java) */}
+            <div className="project-row" style={{
+              display: 'flex',
+              gap: '40px',
+              marginBottom: '80px',
+              alignItems: 'center',
+              position: 'relative',
+              zIndex: 2
+            }}>
+              {/* Content on Left */}
+              <div className="project-card" style={{ flex: 1 }}>
+                <div style={{
+                  background: '#ffd84d',
+                  borderRadius: 16,
+                  boxShadow: '0 2px 16px rgba(0,0,0,0.08)',
+                  padding: '32px 36px',
+                  minWidth: 340,
+                  maxWidth: 550,
+                  border: '1.5px solid #e0e0e0',
+                  zIndex: 2,
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
+                  textAlign: 'left',
+                  fontWeight: 700,
+                  fontSize: '1.5rem',
+                  color: 'black',
+                }}>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>distributed-double-entry-ledger (Java)</div>
+                  <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
+                    <p><strong>Technologies Used:</strong> Java 21 (Virtual Threads), Spring Boot, PostgreSQL 17, Apache Kafka (Redpanda), Redis 7, Flyway, Prometheus, Grafana.</p>
+                    <p>Built a payment-clearing ledger on Java 21 virtual threads, Spring Boot, PostgreSQL 17, and Kafka (transactional outbox) with switchable ordered-locking, SSI, and sharded micro-batch strategies; micro-batching cut hot-account p99 by 41.9× (175 vs 7,342 ms) with 0% aborts vs 13.6% under SSI.</p>
+                    <p>Verified 0 deadlocks over 50K transfers and 0 lost/duplicate writes across 12 SIGKILL chaos cycles (1,759/1,759 matched journal entries and 0 virtual thread pinning events in JFR).</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Carousel on Right */}
+              <div className="project-carousel" style={{ flex: '0 0 500px' }}>
+                <Carousel 
+                  images={ledgerPulseImages} 
+                  showGithub={true}
+                  githubUrl="https://github.com/Chiranth-D-Nandi/distributed-double-entry-ledger"
+                />
+              </div>
+            </div>
+
+            {/* Project 5 - n8n-content-engine: Automated UGC Short Video Engine */}
+            <div className="project-row" style={{
+              display: 'flex',
+              gap: '40px',
+              marginBottom: '80px',
+              alignItems: 'center',
+              position: 'relative',
+              zIndex: 2
+            }}>
+              {/* Content on Left */}
+              <div className="project-card" style={{ flex: 1 }}>
+                <div style={{
+                  background: '#ffd84d',
+                  borderRadius: 16,
+                  boxShadow: '0 2px 16px rgba(0,0,0,0.08)',
+                  padding: '32px 36px',
+                  minWidth: 340,
+                  maxWidth: 550,
+                  border: '1.5px solid #e0e0e0',
+                  zIndex: 2,
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
+                  textAlign: 'left',
+                  fontWeight: 700,
+                  fontSize: '1.5rem',
+                  color: 'black',
+                }}>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>n8n-content-engine: Automated UGC Short Video Engine</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Python, Flask, n8n, Gemini 2.5 Flash, CogVideoX-2B, Edge TTS, OpenAI Whisper, FFmpeg, Redis, Celery, SQLite, asyncio, YouTube Data API v3.</p>
-                    <p>Built an end-to-end reel generation pipeline via n8n webhooks and a Flask API running a concurrent DAG for trend research (YouTube API, Google Trends, News), Gemini scripting, Edge TTS voiceover, and CogVideoX-2B inference gated by an asyncio semaphore to prevent CUDA OOM.</p>
-                    <p>Used FFmpeg composition with relative .srt aliasing to resolve Windows filter-graph conflicts. Generation of Timestamp aligned Subtitles using OpenAI Whisper. Redis + Celery as production upgrade path for job queue.</p>
+                    <p>Built an end-to-end reel generation pipeline via n8n webhooks and a Flask API running a concurrent DAG for trend research (YouTube API, Google Trends, News), Gemini scripting, Edge TTS voiceover, and CogVideoX-2B serving via ZeroGPU with local RTX 4060 fallback.</p>
+                    <p>Integrated BentoML faster-whisper on Redis + Celery with SQLite WAL (32 req/s) and FFmpeg composition with timestamp-aligned subtitles.</p>
                   </div>
                 </div>
               </div>
@@ -904,12 +1027,12 @@ function App() {
                   images={project4Images} 
                   showGithub={true}
                   githubUrl="https://github.com/Chiranth-D-Nandi/n8n-content-engine"
-                  projectId="project-ugc"
+                  liveDemoUrl="https://n8n-content-engine.vercel.app/"
                 />
               </div>
             </div>
 
-            {/* Project 4 - Autonomous Driving */}
+            {/* Project 6 - Autonomous Driving */}
             <div className="project-row" style={{
               display: 'flex',
               gap: '40px',
@@ -1062,9 +1185,11 @@ function App() {
 
         {/* Research & Publications Section */}
         <div
+        ref={researchRef}
         style={{
           background: 'linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%)',
-          padding: '40px 40px',
+          padding: '80px 40px 40px 40px',
+          scrollMarginTop: '80px',
           minHeight: '100vh'
         }}
         >
@@ -1218,19 +1343,35 @@ function App() {
               Skills & Certifications
             </div>
             <div className="skills-content" style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.35rem', lineHeight: isMobileView ? 1.6 : 1.7, fontWeight: 400 }}>
-              <p><strong>Languages:</strong> Python, C Programming, JavaScript, SQL.</p>
-              <p><strong>Libraries and Frameworks:</strong> PyTorch, OpenCV, INT8 Quantisation, Pandas, NumPy, Scikit-learn</p>
-              <p><strong>Generative AI:</strong> LangChain, LangGraph, Retrieval Augmented Generation (RAG), vector databases, HuggingFace, Ollama, Gemini, LLM Fine Tuning, OWASP LLM Top 10, Model Context Protocol (MCP), Prompt Engineering.</p>
-              <p><strong>Web & Systems:</strong> React, Node.js, Django, MongoDB, MySQL, RESTful APIs, Docker, Redis, Celery, Linux, OpenSSL, Git, n8n.</p>
+              <p><strong>Languages:</strong> Python, C++, Go, Java, C, JavaScript, SQL.</p>
+              <p><strong>Libraries and Frameworks:</strong> PyTorch, OpenCV, INT8 Quantisation, Pandas, NumPy, Scikit-learn.</p>
+              <p><strong>Generative AI:</strong> LangChain, LangGraph, RAG, HuggingFace, Ollama, Fine-Tuning, OWASP LLM Top 10, MCP.</p>
+              <p><strong>Web & Systems:</strong> React, Next.js, Node.js, FastAPI, Spring Boot, PostgreSQL, Docker, Redis, Kafka, ClickHouse, Git.</p>
               <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.5rem' : '1.75rem', marginTop: 20, marginBottom: 8 }}>
                 Certifications
               </div>
               <ul style={{ listStyleType: 'disc', paddingLeft: '24px', margin: '6px 0 0 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li><strong>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</strong> | Oracle, Oct 2025</li>
-                <li><strong>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</strong> | Oracle, Oct 2025</li>
-                <li><strong>Model Context Protocol: Advanced Topics</strong> | Anthropic, June 2026</li>
+                <li>
+                  <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=B5DE1B2F4034B029EC8F538C77C590D4F2FC01E3677E77DB08A57A77FAF22526" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
+                    <strong>Oracle Cloud Infrastructure Certified Generative AI Professional 2025</strong>
+                  </a> | Oracle, Oct 2025
+                </li>
+                <li>
+                  <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=19C641584140BCD817A078C10CA5478AE164C44875B2B1BD47689556AC7FF79C" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
+                    <strong>OCI AI Foundations Associate</strong>
+                  </a> | Oracle, Oct 2025
+                </li>
+                <li>
+                  <a href="https://verify.skilljar.com/c/edgek5siuw6p" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
+                    <strong>Model Context Protocol: Advanced Topics</strong>
+                  </a> | Anthropic, June 2026
+                </li>
                 <li><strong>Fine Tuning LLMs for Production</strong> | Activeloop</li>
-                <li><strong>Practical Web Security and Ethical Hacking</strong> | PESU I/O, Nov 2025</li>
+                <li>
+                  <a href="https://drive.google.com/file/d/12IrWYSGeZLWP1fytO6o8tqyDUjKfjwdq/view" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
+                    <strong>Practical Web Security and Ethical Hacking</strong>
+                  </a> | PESU I/O, Nov 2025
+                </li>
               </ul>
             </div>
         </div>
