@@ -10,23 +10,32 @@ export const internImages = [
 ];
 export const finKgImages = [
   { src: '/fin_hybrid_search.png', alt: 'Financial Knowledge Graph & Hybrid Retrieval Desk' },
+  { src: '/fin_grounded_qa.png', alt: 'Grounded SEC EDGAR QA with Inline Citations' },
   { src: '/fin_market_impact.png', alt: 'Econometric OLS CAR & EGARCH Market Impact Analytics' },
-  { src: '/fin_audit_ledger.png', alt: 'FinanceBench 150 Ablation & Temporal Leakage Audit Ledger' }
+  { src: '/fin_audit_ledger.png', alt: 'FinanceBench 150 Ablation & Temporal Leakage Audit Ledger' },
+  { src: '/fin_qa_comparison.png', alt: 'FinanceBench QA Model Comparison & Corpus Metadata' }
 ];
 export const tracePulseImages = [
   { src: '/trace_incidents.png', alt: 'TracePulse Streaming Critical-Path Root-Cause Incidents' },
   { src: '/trace_waterfall.png', alt: 'TracePulse Span Waterfall & Critical-Path Breakdown' },
-  { src: '/trace_topology.png', alt: 'TracePulse Live Service Dependency Graph & Telemetry' }
+  { src: '/trace_topology.png', alt: 'TracePulse Live Service Dependency Graph & Telemetry' },
+  { src: '/trace_genai_incidents.png', alt: 'TracePulse GenAI LLM Stall Root-Cause Detection' },
+  { src: '/trace_genai_waterfall.png', alt: 'TracePulse GenAI Span Waterfall & Self-Time Breakdown' },
+  { src: '/trace_benchmarks.png', alt: 'TracePulse Fault-Injection Recall & Pooled OTLP Burst Benchmarks' }
 ];
 export const ledgerPulseImages = [
   { src: '/ledger_benchmarks.png', alt: 'LedgerPulse 3-Strategy x 3-Workload TPS & p99 Latency Benchmark' },
-  { src: '/ledger_chaos_jfr.png', alt: 'LedgerPulse SIGKILL Chaos & JDK 25 JFR Virtual Thread Verification' },
+  { src: '/ledger_ssi_aborts.png', alt: 'LedgerPulse Contention Aborts & Hot-Account Tail Latency' },
+  { src: '/ledger_chaos_jfr.png', alt: 'LedgerPulse SIGKILL Chaos & Reconciliation Verification' },
+  { src: '/ledger_jfr_tests.png', alt: 'LedgerPulse JDK 25 JFR Profile & Clearing Invariants' },
   { src: '/ledger_architecture.png', alt: 'LedgerPulse Clearing Engine & Transactional Outbox Architecture' }
 ];
 export const llmSecImages = [
   { src: '/llmsec_verdict.png', alt: 'llm-sec Model Security Verdict & Risk Score' },
   { src: '/llmsec_risk_chart.png', alt: 'llm-sec Severity Breakdown & Risk by Category Chart' },
-  { src: '/llmsec_findings.png', alt: 'llm-sec Supply-Chain & Config Findings Inspector' }
+  { src: '/llmsec_findings.png', alt: 'llm-sec Supply-Chain & Config Findings Inspector' },
+  { src: '/llmsec_findings_expanded.png', alt: 'llm-sec Expanded Finding with OWASP LLM & CWE Tags' },
+  { src: '/llmsec_export_sarif.png', alt: 'llm-sec SARIF 2.1.0 & JSON CI Export' }
 ];
 export const project1Images = [{ src: '/p1_1.png', alt: '' },
   { src: '/p1_2.jpeg', alt: '' },
