@@ -814,7 +814,7 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Financial Knowledge Graph & Hybrid Retrieval Platform</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Financial Knowledge Graph & Temporal Retrieval</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Python, FastAPI, Next.js, PostgreSQL, pgvector HNSW, tsvector, BGE Reranker, FinBERT, Ollama, Docker, Alembic.</p>
                     <p>Built a point-in-time SEC EDGAR RAG platform over 65K+ chunks (513 10-K/10-Q filings) combining PostgreSQL pgvector HNSW dense search (BGE), tsvector full-text search, and a bi-temporal Knowledge Graph traversed via recursive SQL CTEs.</p>
@@ -864,7 +864,7 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>AI Model Supply-Chain Auditor & Red-Teaming Platform (llm-sec)</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>AI Model Supply-Chain Auditing & Red-Teaming PyPI CLI</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Python, HuggingFace Hub, Pydantic v2, OSV.dev API, SARIF 2.1.0, Streamlit, Ollama, Plotly, GitHub Actions.</p>
                     <p>Built a local supply-chain and red-teaming suite auditing HuggingFace and local model repositories via CWE-502 pickle opcode walking, Python AST sink analysis, OSV.dev CVE checks, and entropy secret scanning, exporting SARIF 2.1.0 (OWASP LLM Top 10 / MITRE ATLAS) via CLI, Streamlit, and GitHub Actions.</p>
@@ -914,7 +914,7 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>opentelemetry-tail-sampler-rca (Go)</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>OpenTelemetry Tail-Sampling & Root-Cause Analysis</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Go, OpenTelemetry (OTLP gRPC/HTTP), ClickHouse, Prometheus, Docker, Kubernetes, Web Explorer UI.</p>
                     <p>Built a memory-bounded Go OpenTelemetry trace engine (OTLP gRPC/HTTP, ClickHouse) with zero-alloc pooled span decoding (30.7 vs 64.6 µs/op), adaptive p99/EWMA/CUSUM tail sampling, and DAG critical-path RCA.</p>
@@ -963,7 +963,7 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>distributed-double-entry-ledger (Java)</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Distributed Double-Entry Payment Ledger</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Java 21 (Virtual Threads), Spring Boot, PostgreSQL 17, Apache Kafka (Redpanda), Redis 7, Flyway, Prometheus, Grafana.</p>
                     <p>Built a payment-clearing ledger on Java 21 virtual threads, Spring Boot, PostgreSQL 17, and Kafka (transactional outbox) with switchable ordered-locking, SSI, and sharded micro-batch strategies; micro-batching cut hot-account p99 by 41.9× (175 vs 7,342 ms) with 0% aborts vs 13.6% under SSI.</p>
@@ -1012,7 +1012,7 @@ function App() {
                   fontSize: '1.5rem',
                   color: 'black',
                 }}>
-                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>n8n-content-engine: Automated UGC Short Video Engine</div>
+                  <div style={{ color: 'black', fontWeight: 700, fontSize: isMobileView ? '1.45rem' : '1.5rem', marginBottom: 8 }}>Automated n8n Short-Video Generation Pipeline</div>
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Python, Flask, n8n, Gemini 2.5 Flash, CogVideoX-2B, Edge TTS, OpenAI Whisper, FFmpeg, Redis, Celery, SQLite, asyncio, YouTube Data API v3.</p>
                     <p>Built an end-to-end reel generation pipeline via n8n webhooks and a Flask API running a concurrent DAG for trend research (YouTube API, Google Trends, News), Gemini scripting, Edge TTS voiceover, and CogVideoX-2B serving via ZeroGPU with local RTX 4060 fallback.</p>
