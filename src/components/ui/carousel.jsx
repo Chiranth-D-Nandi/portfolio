@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
 // Carousel Component
-const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = '', proofOfWorkUrl = '' }) => {
+const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = '', pypiUrl = '', proofOfWorkUrl = '' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const next = () => setCurrentIndex((currentIndex + 1) % images.length);
@@ -123,7 +123,7 @@ const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = ''
         </>
       )}
 
-      {( (showGithub && githubUrl) || liveDemoUrl || proofOfWorkUrl ) && (
+      {( (showGithub && githubUrl) || liveDemoUrl || pypiUrl || proofOfWorkUrl ) && (
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -136,6 +136,9 @@ const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = ''
         }}>
           {showGithub && githubUrl && (
             <CarouselLinkButton url={githubUrl} label="View on GitHub" />
+          )}
+          {pypiUrl && (
+            <CarouselLinkButton url={pypiUrl} label="View on PyPI" />
           )}
           {liveDemoUrl && (
             <CarouselLinkButton url={liveDemoUrl} label="Live Demo" />

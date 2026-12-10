@@ -31,6 +31,7 @@ export const ledgerPulseImages = [
   { src: '/ledger_architecture.png', alt: 'LedgerPulse Clearing Engine & Transactional Outbox Architecture' }
 ];
 export const llmSecImages = [
+  { src: '/llmsec_pypi_ascii.png', alt: 'llm-sec PyPI Package & CLI ASCII Banner' },
   { src: '/llmsec_verdict.png', alt: 'llm-sec Model Security Verdict & Risk Score' },
   { src: '/llmsec_risk_chart.png', alt: 'llm-sec Severity Breakdown & Risk by Category Chart' },
   { src: '/llmsec_findings.png', alt: 'llm-sec Supply-Chain & Config Findings Inspector' },

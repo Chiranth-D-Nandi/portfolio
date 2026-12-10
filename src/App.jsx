@@ -829,6 +829,7 @@ function App() {
                   images={finKgImages} 
                   showGithub={true}
                   githubUrl="https://github.com/Chiranth-D-Nandi/finance-knowledge-graph-retrieval"
+                  liveDemoUrl="https://finance-graph-rag.vercel.app/"
                   projectId="project-finkg"
                 />
               </div>
@@ -879,6 +880,7 @@ function App() {
                   images={llmSecImages} 
                   showGithub={true}
                   githubUrl="https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain"
+                  pypiUrl="https://pypi.org/project/llm-supply-sec/"
                   projectId="project-llmsec"
                 />
               </div>
