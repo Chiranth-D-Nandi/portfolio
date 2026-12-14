@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
 // Carousel Component
-const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = '', pypiUrl = '', proofOfWorkUrl = '' }) => {
+const Carousel = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const next = () => setCurrentIndex((currentIndex + 1) % images.length);
@@ -123,37 +123,12 @@ const Carousel = ({ images, showGithub = false, githubUrl = '', liveDemoUrl = ''
         </>
       )}
 
-      {( (showGithub && githubUrl) || liveDemoUrl || pypiUrl || proofOfWorkUrl ) && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-          position: 'absolute',
-          left: 24,
-          right: 24,
-          bottom: 24
-        }}>
-          {showGithub && githubUrl && (
-            <CarouselLinkButton url={githubUrl} label="View on GitHub" />
-          )}
-          {pypiUrl && (
-            <CarouselLinkButton url={pypiUrl} label="View on PyPI" />
-          )}
-          {liveDemoUrl && (
-            <CarouselLinkButton url={liveDemoUrl} label="Live Demo" />
-          )}
-          {proofOfWorkUrl && (
-            <CarouselLinkButton url={proofOfWorkUrl} label="Proof of Work" />
-          )}
-        </div>
-      )}
     </div>
   );
 };
 
-// Action link pill button with consistent hover effect
-function CarouselLinkButton({ url, label }) {
+// Action link pill button with consistent hover effect for cards
+export function CarouselLinkButton({ url, label }) {
   const [hover, setHover] = useState(false);
   return (
     <a
@@ -162,16 +137,16 @@ function CarouselLinkButton({ url, label }) {
       rel="noopener noreferrer"
       style={{
         textDecoration: 'none',
-        border: hover ? '2px solid #ffd84d' : '2px solid #070111',
+        border: '2px solid #070111',
         borderRadius: '24px',
-        background: hover ? '#ffd84d' : '#070111',
+        background: hover ? 'transparent' : '#070111',
         color: hover ? '#070111' : 'white',
         fontFamily: 'Montserrat, Arial, Helvetica, sans-serif',
         fontWeight: 600,
         fontSize: '1.05rem',
         padding: '0 18px',
-        height: '46px',
-        display: 'flex',
+        height: '44px',
+        display: 'inline-flex',
         alignItems: 'center',
         gap: '8px',
         cursor: 'pointer',

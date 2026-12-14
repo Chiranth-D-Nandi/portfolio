@@ -12,7 +12,7 @@ const SchoolIcon = () => <div style={{ width: '40px', height: '40px', background
 const StarIcon = () => <div style={{ width: '40px', height: '40px', backgroundColor: 'white', borderRadius: '50%' }} />;
 
 import LogoLoop from './components/ui/LogoLoop.jsx';
-import Carousel from './components/ui/carousel.jsx';
+import Carousel, { CarouselLinkButton } from './components/ui/carousel.jsx';
 
 import { internImages, halImages, finKgImages, llmSecImages, tracePulseImages, ledgerPulseImages, project1Images, project2Images, project3Images, project4Images, fissionImages, research1Images } from './assets/carouselImages';
 import { 
@@ -600,7 +600,7 @@ function App() {
             {/* Left: Carousel */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <div className="carousel-wrapper project-carousel" style={{ maxWidth: isMobileView ? 320 : 420, width: '100%', margin: isMobileView ? '0 auto' : '0' }}>
-                <Carousel images={halImages} proofOfWorkUrl="https://drive.google.com/file/d/1T0jhSdGRn5wT54_smjenm089yXVLOFLD/view?usp=sharing" />
+                <Carousel images={halImages} />
               </div>
             </div>
             {/* Right: Timeline and Description */}
@@ -665,6 +665,9 @@ function App() {
                       I also got insights on data center design and maintenance standards, ERP, PL/SQL packages, and the software automation solutions the in house IT department at the Engine Division builds to enhance complex repetitive operations.
                     </p>
                     <p style={{ marginTop: 8, color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem' }}>Onsite, Bengaluru</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://drive.google.com/file/d/1T0jhSdGRn5wT54_smjenm089yXVLOFLD/view?usp=sharing" label="Proof of Work" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -684,7 +687,7 @@ function App() {
             {/* Left: Carousel */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <div className="carousel-wrapper project-carousel" style={{ maxWidth: isMobileView ? 320 : 420, width: '100%', margin: isMobileView ? '0 auto' : '0' }}>
-                <Carousel images={internImages} proofOfWorkUrl="https://drive.google.com/file/d/1sp_y4e6ctbsQlHjyiGgLbZfk4Ffp9kO9/view?usp=sharing" />
+                <Carousel images={internImages} />
               </div>
             </div>
             {/* Right: Timeline and Description */}
@@ -751,6 +754,9 @@ function App() {
                     </p>
                     <p style={{ marginTop: 12 }}><strong>Technologies: </strong>MERN stack, MySQL, JWT Auth, RESTFul APIs, PDF.js, Nodemailer,  Hostinger Production, pHp myadmin</p>
                     <p style={{ marginTop: 8, color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem' }}>Part-time Onsite, Bengaluru</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://drive.google.com/file/d/1sp_y4e6ctbsQlHjyiGgLbZfk4Ffp9kO9/view?usp=sharing" label="Proof of Work" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -819,19 +825,17 @@ function App() {
                     <p><strong>Technologies Used:</strong> Python, FastAPI, Next.js, PostgreSQL, pgvector HNSW, tsvector, BGE Reranker, FinBERT, Ollama, Docker, Alembic.</p>
                     <p>Built a point-in-time SEC EDGAR RAG platform over 65K+ chunks (513 10-K/10-Q filings) combining PostgreSQL pgvector HNSW dense search (BGE), tsvector full-text search, and a bi-temporal Knowledge Graph traversed via recursive SQL CTEs.</p>
                     <p>Achieved 0.0% temporal leakage (20/20 harness) and 0.9068 Recall@10 on FinanceBench via bge-reranker-v2-m3, alongside grounded multi-provider QA with inline [filing_id:chunk_id] citations and OLS CAR + EGARCH(1,1) econometric event-study analytics.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/finance-knowledge-graph-retrieval" label="View on GitHub" />
+                      <CarouselLinkButton url="https://finance-graph-rag.vercel.app/" label="Live Demo" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={finKgImages} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/finance-knowledge-graph-retrieval"
-                  liveDemoUrl="https://finance-graph-rag.vercel.app/"
-                  projectId="project-finkg"
-                />
+                <Carousel images={finKgImages} />
               </div>
             </div>
 
@@ -870,19 +874,17 @@ function App() {
                     <p><strong>Technologies Used:</strong> Python, HuggingFace Hub, Pydantic v2, OSV.dev API, SARIF 2.1.0, Streamlit, Ollama, Plotly, GitHub Actions.</p>
                     <p>Built a local supply-chain and red-teaming suite auditing HuggingFace and local model repositories via CWE-502 pickle opcode walking, Python AST sink analysis, OSV.dev CVE checks, and entropy secret scanning, exporting SARIF 2.1.0 (OWASP LLM Top 10 / MITRE ATLAS) via CLI, Streamlit, and GitHub Actions.</p>
                     <p>Evaluated 250 public HuggingFace repos (identifying 46.8% unsafe pickle artifacts and 6.4% critical findings) and executed 5-tier prompt-injection and system-prompt extraction probes against Ollama models (0.0% ensemble ASR/FPR).</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain" label="View on GitHub" />
+                      <CarouselLinkButton url="https://pypi.org/project/llm-supply-sec/" label="View on PyPI" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={llmSecImages} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain"
-                  pypiUrl="https://pypi.org/project/llm-supply-sec/"
-                  projectId="project-llmsec"
-                />
+                <Carousel images={llmSecImages} />
               </div>
             </div>
 
@@ -921,17 +923,16 @@ function App() {
                     <p><strong>Technologies Used:</strong> Go, OpenTelemetry (OTLP gRPC/HTTP), ClickHouse, Prometheus, Docker, Kubernetes, Web Explorer UI.</p>
                     <p>Built a memory-bounded Go OpenTelemetry trace engine (OTLP gRPC/HTTP, ClickHouse) with zero-alloc pooled span decoding (30.7 vs 64.6 µs/op), adaptive p99/EWMA/CUSUM tail sampling, and DAG critical-path RCA.</p>
                     <p>Sustained 116.9K spans/s burst (p99 7.12 ms) with 94.4% storage reduction; achieved 100% top-1 RCA and fault recall (111/111) across 5 injected-fault scenarios vs 4.5% for 5% head sampling.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/opentelemetry-tail-sampler-rca" label="View on GitHub" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={tracePulseImages} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/opentelemetry-tail-sampler-rca"
-                />
+                <Carousel images={tracePulseImages} />
               </div>
             </div>
 
@@ -970,17 +971,16 @@ function App() {
                     <p><strong>Technologies Used:</strong> Java 21 (Virtual Threads), Spring Boot, PostgreSQL 17, Apache Kafka (Redpanda), Redis 7, Flyway, Prometheus, Grafana.</p>
                     <p>Built a payment-clearing ledger on Java 21 virtual threads, Spring Boot, PostgreSQL 17, and Kafka (transactional outbox) with switchable ordered-locking, SSI, and sharded micro-batch strategies; micro-batching cut hot-account p99 by 41.9× (175 vs 7,342 ms) with 0% aborts vs 13.6% under SSI.</p>
                     <p>Verified 0 deadlocks over 50K transfers and 0 lost/duplicate writes across 12 SIGKILL chaos cycles (1,759/1,759 matched journal entries and 0 virtual thread pinning events in JFR).</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/distributed-double-entry-ledger" label="View on GitHub" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={ledgerPulseImages} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/distributed-double-entry-ledger"
-                />
+                <Carousel images={ledgerPulseImages} />
               </div>
             </div>
 
@@ -1019,18 +1019,17 @@ function App() {
                     <p><strong>Technologies Used:</strong> Python, Flask, n8n, Gemini 2.5 Flash, CogVideoX-2B, Edge TTS, OpenAI Whisper, FFmpeg, Redis, Celery, SQLite, asyncio, YouTube Data API v3.</p>
                     <p>Built an end-to-end reel generation pipeline via n8n webhooks and a Flask API running a concurrent DAG for trend research (YouTube API, Google Trends, News), Gemini scripting, Edge TTS voiceover, and CogVideoX-2B serving via ZeroGPU with local RTX 4060 fallback.</p>
                     <p>Integrated BentoML faster-whisper on Redis + Celery with SQLite WAL (32 req/s) and FFmpeg composition with timestamp-aligned subtitles.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/n8n-content-engine" label="View on GitHub" />
+                      <CarouselLinkButton url="https://n8n-content-engine.vercel.app/" label="Live Demo" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={project4Images} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/n8n-content-engine"
-                  liveDemoUrl="https://n8n-content-engine.vercel.app/"
-                />
+                <Carousel images={project4Images} />
               </div>
             </div>
 
@@ -1069,18 +1068,16 @@ function App() {
                     <p><strong>Technologies Used:</strong> Python, PyTorch, Stable-Baselines3, Gymnasium, ONNX Runtime, MobileNetV3, Raspberry Pi 4.</p>
                     <p>Developed a full autonomous driving pipeline with a custom Gymnasium environment simulating physics-based ultrasonic raycasting and relative velocity tracking to distinguish static obstacles from oncoming vehicles across a 3-lane scenario.</p>
                     <p>Trained a Transformer + LSTM + RecurrentPPO policy via behavioral cloning pretraining on 98,000 expert demonstrations followed by 2M PPO steps, then exported to INT8 quantized ONNX Runtime for Raspberry Pi 4 deployment alongside a MobileNetV3-Small traffic sign classifier.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/autonomous-car-software" label="View on GitHub" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={project3Images} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/autonomous-car-software"
-                  projectId="project-3"
-                />
+                <Carousel images={project3Images} />
               </div>
             </div>
 
@@ -1118,18 +1115,16 @@ function App() {
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> C Programming, GTK3, OpenSSL, AES-256 Encryption, File I/O, CSV Logging, Inno Setup. </p>
                     <p>Built a desktop encryption application in C with GTK3 featuring RBAC (admin/staff roles), AES-256 encryption with automated key management (256-bit keys, 128-bit IVs), secure file deletion, audit logging, and Windows deployment via Inno Setup with zero external dependencies.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/DataVault-RBAC-AES-Encryption" label="View on GitHub" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={project2Images} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/DataVault-RBAC-AES-Encryption"
-                  projectId="project-2"
-                />
+                <Carousel images={project2Images} />
               </div>
             </div>
 
@@ -1167,18 +1162,16 @@ function App() {
                   <div style={{ color: 'black', fontSize: isMobileView ? '1.15rem' : '1.1rem', lineHeight: 1.7, fontWeight: 400 }}>
                     <p><strong>Technologies Used:</strong> Python, OpenCV, Haar Cascade, Deep Face, NumPy, SciPy, SQL.</p>
                     <p>Built a contactless health monitoring system using rPPG and DeepFace with Haar Cascade to detect heart rate and breathing rate for 4+ patients simultaneously via webcam, with automated SMS alerts through Twilio API for abnormal vitals.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 14 }}>
+                      <CarouselLinkButton url="https://github.com/Chiranth-D-Nandi/Health-Vitals-using-Webcam-RPPG" label="View on GitHub" />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carousel on Right */}
               <div className="project-carousel" style={{ flex: '0 0 500px' }}>
-                <Carousel 
-                  images={project1Images} 
-                  showGithub={true}
-                  githubUrl="https://github.com/Chiranth-D-Nandi/Health-Vitals-using-Webcam-RPPG"
-                  projectId="project-1"
-                />
+                <Carousel images={project1Images} />
               </div>
             </div>
 
