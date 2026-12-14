@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import { RiScrollToBottomFill } from "react-icons/ri";
+import { ExternalLink } from 'lucide-react';
 import React from "react";
 import DotGrid from './components/ui/DotGrid.jsx';
 
@@ -1349,22 +1350,26 @@ function App() {
                 <li>
                   <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=B5DE1B2F4034B029EC8F538C77C590D4F2FC01E3677E77DB08A57A77FAF22526" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
                     <strong>Oracle Cloud Infrastructure Certified Generative AI Professional 2025</strong>
+                    <ExternalLink size={18} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 6 }} />
                   </a> | Oracle, Oct 2025
                 </li>
                 <li>
                   <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=19C641584140BCD817A078C10CA5478AE164C44875B2B1BD47689556AC7FF79C" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
                     <strong>OCI AI Foundations Associate</strong>
+                    <ExternalLink size={18} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 6 }} />
                   </a> | Oracle, Oct 2025
                 </li>
                 <li>
                   <a href="https://verify.skilljar.com/c/edgek5siuw6p" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
                     <strong>Model Context Protocol: Advanced Topics</strong>
+                    <ExternalLink size={18} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 6 }} />
                   </a> | Anthropic, June 2026
                 </li>
                 <li><strong>Fine Tuning LLMs for Production</strong> | Activeloop</li>
                 <li>
                   <a href="https://drive.google.com/file/d/12IrWYSGeZLWP1fytO6o8tqyDUjKfjwdq/view" target="_blank" rel="noopener noreferrer" style={{ color: 'black', textDecoration: 'underline' }}>
                     <strong>Practical Web Security and Ethical Hacking</strong>
+                    <ExternalLink size={18} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 6 }} />
                   </a> | PESU I/O, Nov 2025
                 </li>
               </ul>
