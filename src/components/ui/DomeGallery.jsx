@@ -58,13 +58,23 @@ function buildItems(pool, seg) {
     return { src: image.src || '', alt: image.alt || '' };
   });
 
-  const startIdx = Math.max(0, Math.floor((totalSlots - normalizedImages.length) / 2));
-  const usedImages = Array.from({ length: totalSlots }, (_, i) => {
-    const imgIdx = i - startIdx;
-    return imgIdx >= 0 && imgIdx < normalizedImages.length
-      ? normalizedImages[imgIdx]
-      : { src: '', alt: '' };
-  });
+  const PLACEHOLDER = { src: '/hayabus/images.jpg', alt: '' };
+  const usedImages = Array.from({ length: totalSlots }, () => PLACEHOLDER);
+
+  // Place images left-to-right across the 3 middle rows (rows 1, 2, 3) on the front of the globe
+  const rowsPerCol = 5;
+  const targetRows = [1, 2, 3];
+  const colsNeeded = Math.ceil(normalizedImages.length / targetRows.length);
+  const startCol = Math.max(0, Math.floor((seg - colsNeeded) / 2));
+
+  let imgIdx = 0;
+  for (const r of targetRows) {
+    for (let c = startCol; c < startCol + colsNeeded && c < seg; c++) {
+      if (imgIdx < normalizedImages.length) {
+        usedImages[c * rowsPerCol + r] = normalizedImages[imgIdx++];
+      }
+    }
+  }
 
   return coords.map((c, i) => ({
     ...c,
