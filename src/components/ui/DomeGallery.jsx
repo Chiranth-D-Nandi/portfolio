@@ -3,6 +3,7 @@ import { useGesture } from '@use-gesture/react';
 import './DomeGallery.css';
 
 const DEFAULT_IMAGES = [
+  { src: '/hayabus/15179.jpg', alt: '' },
   { src: '/hayabus/1780147439951.jpg', alt: '' },
   { src: '/hayabus/1780147440131.jpg', alt: '' },
   { src: '/hayabus/1785059487169.jpg', alt: '' },
