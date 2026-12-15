@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 
 // Carousel Component
@@ -143,7 +144,7 @@ const Carousel = ({ images }) => {
     </div>
 
     {/* Expanded Lightbox Modal */}
-    {isExpanded && images && images.length > 0 && (
+    {isExpanded && images && images.length > 0 && createPortal(
       <div
         onClick={() => setIsExpanded(false)}
         style={{
@@ -153,7 +154,7 @@ const Carousel = ({ images }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          zIndex: 9999,
+          zIndex: 99999,
           padding: '24px'
         }}
       >
@@ -161,8 +162,8 @@ const Carousel = ({ images }) => {
           onClick={(e) => e.stopPropagation()}
           style={{
             position: 'relative',
-            width: '70vw',
-            height: '70vh',
+            width: '80vw',
+            height: '80vh',
             minWidth: '300px',
             minHeight: '240px',
             backgroundColor: '#fff',
@@ -269,7 +270,8 @@ const Carousel = ({ images }) => {
             </>
           )}
         </div>
-      </div>
+      </div>,
+      document.body
     )}
     </>
   );

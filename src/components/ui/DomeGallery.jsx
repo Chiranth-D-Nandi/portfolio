@@ -3,16 +3,12 @@ import { useGesture } from '@use-gesture/react';
 import './DomeGallery.css';
 
 const DEFAULT_IMAGES = [
-  { src: '/7.jpg', alt: '' },
-  { src: '/2.jpeg', alt: '' },
-  { src: '/9.png', alt: '' },
-  { src: '/4.jpg', alt: '' },
-  { src: '/1.png', alt: '' },
-  { src: '/8.jpeg', alt: '' },
-  { src: '/5.jpg', alt: '' },
-  { src: '/10.jpg', alt: '' },
-  { src: '/3.jpg', alt: '' },
-  { src: '/6.jpg', alt: '' }
+  { src: '/hayabus/1780147439951.jpg', alt: '' },
+  { src: '/hayabus/1780147440131.jpg', alt: '' },
+  { src: '/hayabus/1785059487169.jpg', alt: '' },
+  { src: '/hayabus/1793826901417.jpg', alt: '' },
+  { src: '/hayabus/hal_1.png', alt: '' },
+  { src: '/hayabus/WhatsApp Image 2026-12-15 at 11.44.02 PM.jpeg', alt: '' }
 ];
 
 const DEFAULTS = {
@@ -61,20 +57,9 @@ function buildItems(pool, seg) {
     return { src: image.src || '', alt: image.alt || '' };
   });
 
-  const usedImages = Array.from({ length: totalSlots }, (_, i) => normalizedImages[i % normalizedImages.length]);
-
-  for (let i = 1; i < usedImages.length; i++) {
-    if (usedImages[i].src === usedImages[i - 1].src) {
-      for (let j = i + 1; j < usedImages.length; j++) {
-        if (usedImages[j].src !== usedImages[i].src) {
-          const tmp = usedImages[i];
-          usedImages[i] = usedImages[j];
-          usedImages[j] = tmp;
-          break;
-        }
-      }
-    }
-  }
+  const usedImages = Array.from({ length: totalSlots }, (_, i) =>
+    i < normalizedImages.length ? normalizedImages[i] : { src: '', alt: '' }
+  );
 
   return coords.map((c, i) => ({
     ...c,
