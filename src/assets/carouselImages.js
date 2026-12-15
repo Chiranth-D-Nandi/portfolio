@@ -9,11 +9,12 @@ export const internImages = [
   { src: '/crez_1.png', alt: 'Crescenzia Automation Platform' }
 ];
 export const finKgImages = [
-  { src: '/fin_hybrid_search.png', alt: 'Financial Knowledge Graph & Hybrid Retrieval Desk' },
-  { src: '/fin_grounded_qa.png', alt: 'Grounded SEC EDGAR QA with Inline Citations' },
-  { src: '/fin_market_impact.png', alt: 'Econometric OLS CAR & EGARCH Market Impact Analytics' },
-  { src: '/fin_audit_ledger.png', alt: 'FinanceBench 150 Ablation & Temporal Leakage Audit Ledger' },
-  { src: '/fin_qa_comparison.png', alt: 'FinanceBench QA Model Comparison & Corpus Metadata' }
+  { src: '/dilrushi/finance_1.png', alt: 'Finance RAG 1' },
+  { src: '/dilrushi/finance_2.png', alt: 'Finance RAG 2' },
+  { src: '/dilrushi/finance_3.png', alt: 'Finance RAG 3' },
+  { src: '/dilrushi/finance_4.png', alt: 'Finance RAG 4' },
+  { src: '/dilrushi/finance_5.png', alt: 'Finance RAG 5' },
+  { src: '/dilrushi/finance_6.png', alt: 'Finance RAG 6' }
 ];
 export const tracePulseImages = [
   { src: '/trace_incidents.png', alt: 'TracePulse Streaming Critical-Path Root-Cause Incidents' },
@@ -31,12 +32,10 @@ export const ledgerPulseImages = [
   { src: '/ledger_architecture.png', alt: 'LedgerPulse Clearing Engine & Transactional Outbox Architecture' }
 ];
 export const llmSecImages = [
-  { src: '/llmsec_pypi_ascii.png', alt: 'llm-sec PyPI Package & CLI ASCII Banner' },
-  { src: '/llmsec_verdict.png', alt: 'llm-sec Model Security Verdict & Risk Score' },
-  { src: '/llmsec_risk_chart.png', alt: 'llm-sec Severity Breakdown & Risk by Category Chart' },
-  { src: '/llmsec_findings.png', alt: 'llm-sec Supply-Chain & Config Findings Inspector' },
-  { src: '/llmsec_findings_expanded.png', alt: 'llm-sec Expanded Finding with OWASP LLM & CWE Tags' },
-  { src: '/llmsec_export_sarif.png', alt: 'llm-sec SARIF 2.1.0 & JSON CI Export' }
+  { src: '/dilrushi/llm_1.png', alt: 'llm-sec 1' },
+  { src: '/dilrushi/llm_2.png', alt: 'llm-sec 2' },
+  { src: '/dilrushi/llm_3.png', alt: 'llm-sec 3' },
+  { src: '/dilrushi/llm_4.png', alt: 'llm-sec 4' }
 ];
 export const project1Images = [{ src: '/p1_1.png', alt: '' },
   { src: '/p1_2.jpeg', alt: '' },
