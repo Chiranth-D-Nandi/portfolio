@@ -57,9 +57,13 @@ function buildItems(pool, seg) {
     return { src: image.src || '', alt: image.alt || '' };
   });
 
-  const usedImages = Array.from({ length: totalSlots }, (_, i) =>
-    i < normalizedImages.length ? normalizedImages[i] : { src: '', alt: '' }
-  );
+  const startIdx = Math.max(0, Math.floor((totalSlots - normalizedImages.length) / 2));
+  const usedImages = Array.from({ length: totalSlots }, (_, i) => {
+    const imgIdx = i - startIdx;
+    return imgIdx >= 0 && imgIdx < normalizedImages.length
+      ? normalizedImages[imgIdx]
+      : { src: '', alt: '' };
+  });
 
   return coords.map((c, i) => ({
     ...c,
