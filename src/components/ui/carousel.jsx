@@ -1,14 +1,29 @@
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 
 // Carousel Component
 const Carousel = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const next = () => setCurrentIndex((currentIndex + 1) % images.length);
   const prev = () => setCurrentIndex((currentIndex - 1 + images.length) % images.length);
 
+  useEffect(() => {
+    if (!isExpanded) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsExpanded(false);
+      if (images.length > 1) {
+        if (e.key === 'ArrowRight') setCurrentIndex((i) => (i + 1) % images.length);
+        if (e.key === 'ArrowLeft') setCurrentIndex((i) => (i - 1 + images.length) % images.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExpanded, images.length]);
+
   return (
+    <>
     <div style={{
       position: 'relative',
       width: '100%',
@@ -25,6 +40,7 @@ const Carousel = ({ images }) => {
         <img 
           src={images[currentIndex]?.src || images[currentIndex]} 
           alt={images[currentIndex]?.alt || `Slide ${currentIndex + 1}`}
+          onClick={() => setIsExpanded(true)}
           style={{
             width: '100%',
             height: '100%',
@@ -33,7 +49,8 @@ const Carousel = ({ images }) => {
             objectFit: 'contain',
             display: 'block',
             margin: '0 auto',
-            background: '#fff'
+            background: '#fff',
+            cursor: 'pointer'
           }}
           onError={(e) => {
             console.error('Image failed to load:', e.target.src);
@@ -124,6 +141,137 @@ const Carousel = ({ images }) => {
       )}
 
     </div>
+
+    {/* Expanded Lightbox Modal */}
+    {isExpanded && images && images.length > 0 && (
+      <div
+        onClick={() => setIsExpanded(false)}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.78)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 9999,
+          padding: '24px'
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'relative',
+            width: '70vw',
+            height: '70vh',
+            minWidth: '300px',
+            minHeight: '240px',
+            backgroundColor: '#fff',
+            borderRadius: '16px',
+            overflow: 'hidden',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          <img
+            src={images[currentIndex]?.src || images[currentIndex]}
+            alt={images[currentIndex]?.alt || `Slide ${currentIndex + 1}`}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+              background: '#fff'
+            }}
+          />
+
+          {/* Close Button */}
+          <button
+            onClick={() => setIsExpanded(false)}
+            aria-label="Close expanded image"
+            style={{
+              position: 'absolute',
+              top: 16,
+              right: 16,
+              background: 'rgba(255,255,255,0.92)',
+              border: 'none',
+              borderRadius: '50%',
+              width: '44px',
+              height: '44px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+              transition: 'all 0.2s'
+            }}
+            onMouseOver={(e) => e.currentTarget.style.background = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.92)'}
+          >
+            <X size={24} color="#070111" />
+          </button>
+
+          {/* Left / Right Navigation Buttons */}
+          {images.length > 1 && (
+            <>
+              <button
+                onClick={prev}
+                aria-label="Previous image"
+                style={{
+                  position: 'absolute',
+                  left: 16,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'rgba(255,255,255,0.92)',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: '48px',
+                  height: '48px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                  transition: 'all 0.2s'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.background = 'white'}
+                onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.92)'}
+              >
+                <ChevronLeft size={28} color="#070111" />
+              </button>
+
+              <button
+                onClick={next}
+                aria-label="Next image"
+                style={{
+                  position: 'absolute',
+                  right: 16,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'rgba(255,255,255,0.92)',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: '48px',
+                  height: '48px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                  transition: 'all 0.2s'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.background = 'white'}
+                onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.92)'}
+              >
+                <ChevronRight size={28} color="#070111" />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    )}
+    </>
   );
 };
 
