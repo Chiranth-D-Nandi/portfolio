@@ -65,7 +65,9 @@ function buildItems(pool, seg) {
   const rowsPerCol = 5;
   const targetRows = [1, 2, 3];
   const colsNeeded = Math.ceil(normalizedImages.length / targetRows.length);
-  const startCol = Math.max(0, Math.floor((seg - colsNeeded) / 2));
+  // Center on x ≈ 0 (x = -37 + c * 2 => c ≈ 18.5)
+  const centerCol = Math.round(37 / 2);
+  const startCol = Math.max(0, Math.min(seg - colsNeeded, centerCol - Math.floor(colsNeeded / 2)));
 
   let imgIdx = 0;
   for (const r of targetRows) {
