@@ -34,8 +34,9 @@ export const ledgerPulseImages = [
 export const llmSecImages = [
   { src: '/dilrushi/llm_1.png', alt: 'llm-sec 1' },
   { src: '/dilrushi/llm_2.png', alt: 'llm-sec 2' },
-  { src: '/dilrushi/llm_3.png', alt: 'llm-sec 3' },
-  { src: '/dilrushi/llm_4.png', alt: 'llm-sec 4' }
+  { src: '/dilrushi/Screenshot 2026-12-16 024458.png', alt: 'llm-sec 3' },
+  { src: '/dilrushi/llm_3.png', alt: 'llm-sec 4' },
+  { src: '/dilrushi/llm_4.png', alt: 'llm-sec 5' }
 ];
 export const project1Images = [{ src: '/p1_1.png', alt: '' },
   { src: '/p1_2.jpeg', alt: '' },
