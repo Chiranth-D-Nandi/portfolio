@@ -77,7 +77,7 @@ function App() {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash;
       const path = window.location.pathname;
-      if (path === '/blogs' || hash === '#/blogs' || hash === '#blogs') {
+      if (path === '/blogs' || hash.startsWith('#/blogs') || hash.startsWith('#blogs')) {
         return 'blogs';
       }
     }
@@ -103,7 +103,7 @@ function App() {
       setProjectsHover(false);
       const hash = window.location.hash;
       const path = window.location.pathname;
-      if (path === '/blogs' || hash === '#/blogs' || hash === '#blogs') {
+      if (path === '/blogs' || hash.startsWith('#/blogs') || hash.startsWith('#blogs')) {
         setCurrentView('blogs');
       } else {
         setCurrentView('portfolio');
@@ -135,7 +135,7 @@ function App() {
     setBlogsHover(false);
     setProjectsHover(false);
     setCurrentView('portfolio');
-    if (window.location.hash === '#/blogs' || window.location.hash === '#blogs') {
+    if (window.location.hash.startsWith('#/blogs') || window.location.hash.startsWith('#blogs')) {
       window.history.pushState({ page: 'portfolio' }, '', window.location.pathname);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });

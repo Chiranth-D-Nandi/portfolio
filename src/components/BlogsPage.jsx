@@ -1,11 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SiLinkedin } from 'react-icons/si';
 import { blogsData } from '../data/blogsData';
 import DotGrid from './ui/DotGrid.jsx';
 
+const getArticleIdFromHash = () => {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash || '';
+  const match = hash.match(/^#\/?blogs\/(.+)$/);
+  if (!match) return null;
+  const id = decodeURIComponent(match[1]);
+  return blogsData.some((b) => b.id === id) ? id : null;
+};
+
 export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
-  // Initially null so the static image is displayed when no title has been clicked yet
-  const [selectedArticleId, setSelectedArticleId] = useState(null);
+  // Initialize from URL hash (e.g. #/blogs/<id>) or null when no article is selected
+  const [selectedArticleId, setSelectedArticleId] = useState(getArticleIdFromHash);
+
+  useEffect(() => {
+    const syncFromHash = () => setSelectedArticleId(getArticleIdFromHash());
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
+
+  const selectArticle = (id) => {
+    setSelectedArticleId(id);
+    const nextHash = id ? `#/blogs/${encodeURIComponent(id)}` : '#/blogs';
+    window.history.pushState({ page: 'blogs', articleId: id }, '', nextHash);
+  };
 
   const selectedArticle = blogsData.find((b) => b.id === selectedArticleId);
 
@@ -138,7 +163,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
                   return (
                     <div
                       key={blog.id}
-                      onClick={() => setSelectedArticleId(blog.id)}
+                      onClick={() => selectArticle(blog.id)}
                       style={{
                         padding: '14px 16px',
                         background: isSelected ? 'rgba(255, 169, 0, 0.15)' : 'rgba(255, 255, 255, 0.04)',
@@ -161,7 +186,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
 
               {selectedArticleId && (
                 <button
-                  onClick={() => setSelectedArticleId(null)}
+                  onClick={() => selectArticle(null)}
                   style={{
                     marginTop: '20px',
                     width: '100%',
@@ -219,7 +244,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
                 </div>
               ) : (
                 /* Render Selected Article */
-                <ArticleRenderer article={selectedArticle} isMobileView={true} onDeselect={() => setSelectedArticleId(null)} />
+                <ArticleRenderer article={selectedArticle} isMobileView={true} onDeselect={() => selectArticle(null)} />
               )}
             </div>
           </div>
@@ -261,7 +286,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
                   return (
                     <div
                       key={blog.id}
-                      onClick={() => setSelectedArticleId(blog.id)}
+                      onClick={() => selectArticle(blog.id)}
                       style={{
                         padding: '16px 20px',
                         background: isSelected ? 'rgba(255, 169, 0, 0.15)' : 'rgba(255, 255, 255, 0.04)',
@@ -300,7 +325,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
 
               {selectedArticleId && (
                 <button
-                  onClick={() => setSelectedArticleId(null)}
+                  onClick={() => selectArticle(null)}
                   style={{
                     marginTop: '28px',
                     width: '100%',
@@ -380,7 +405,7 @@ export default function BlogsPage({ onBackToPortfolio, isMobileView }) {
                 </div>
               ) : (
                 /* Render the selected article */
-                <ArticleRenderer article={selectedArticle} isMobileView={false} onDeselect={() => setSelectedArticleId(null)} />
+                <ArticleRenderer article={selectedArticle} isMobileView={false} onDeselect={() => selectArticle(null)} />
               )}
             </div>
           </div>
